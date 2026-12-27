@@ -1,0 +1,168 @@
+=== ATURAN KEPUTUSAN: DECISION TREE BALANCED (DIREKOMENDASIKAN) ===
+|--- Skor M3 (Industry) <= 6.50
+|   |--- Skor M7 (Branding) <= 6.50
+|   |   |--- Skor M2 (Skills) <= 5.50
+|   |   |   |--- Work Values <= 222.00
+|   |   |   |   |--- class: stay
+|   |   |   |--- Work Values >  222.00
+|   |   |   |   |--- Ukuran Perusahaan <= 1.50
+|   |   |   |   |   |--- class: unsure
+|   |   |   |   |--- Ukuran Perusahaan >  1.50
+|   |   |   |   |   |--- class: unsure
+|   |   |--- Skor M2 (Skills) >  5.50
+|   |   |   |--- Work Values <= 358.50
+|   |   |   |   |--- Preferensi Lokasi <= 0.50
+|   |   |   |   |   |--- class: unsure
+|   |   |   |   |--- Preferensi Lokasi >  0.50
+|   |   |   |   |   |--- class: unsure
+|   |   |   |--- Work Values >  358.50
+|   |   |   |   |--- IPK <= 3.50
+|   |   |   |   |   |--- class: unsure
+|   |   |   |   |--- IPK >  3.50
+|   |   |   |   |   |--- class: unsure
+|   |--- Skor M7 (Branding) >  6.50
+|   |   |--- Semester <= 3.50
+|   |   |   |--- Preferensi Lokasi <= 1.50
+|   |   |   |   |--- Program Studi <= 348.00
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Program Studi >  348.00
+|   |   |   |   |   |--- class: unsure
+|   |   |   |--- Preferensi Lokasi >  1.50
+|   |   |   |   |--- Motivasi <= 2.50
+|   |   |   |   |   |--- class: switch
+|   |   |   |   |--- Motivasi >  2.50
+|   |   |   |   |   |--- class: expand
+|   |   |--- Semester >  3.50
+|   |   |   |--- Bidang Minat <= 249.00
+|   |   |   |   |--- class: switch
+|   |   |   |--- Bidang Minat >  249.00
+|   |   |   |   |--- class: stay
+|--- Skor M3 (Industry) >  6.50
+|   |--- Bidang Minat <= 272.00
+|   |   |--- Work Style <= 1.50
+|   |   |   |--- Program Studi <= 21.50
+|   |   |   |   |--- Preferensi Lokasi <= 1.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |   |--- Preferensi Lokasi >  1.50
+|   |   |   |   |   |--- class: switch
+|   |   |   |--- Program Studi >  21.50
+|   |   |   |   |--- Frekuensi Belajar <= 3.50
+|   |   |   |   |   |--- class: switch
+|   |   |   |   |--- Frekuensi Belajar >  3.50
+|   |   |   |   |   |--- class: unsure
+|   |   |--- Work Style >  1.50
+|   |   |   |--- Skor M7 (Branding) <= 7.50
+|   |   |   |   |--- Skor M4 (Interest) <= 12.00
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M4 (Interest) >  12.00
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Skor M7 (Branding) >  7.50
+|   |   |   |   |--- Skor M3 (Industry) <= 8.50
+|   |   |   |   |   |--- class: switch
+|   |   |   |   |--- Skor M3 (Industry) >  8.50
+|   |   |   |   |   |--- class: stay
+|   |--- Bidang Minat >  272.00
+|   |   |--- Skor M4 (Interest) <= 13.50
+|   |   |   |--- Preferensi Lokasi <= 1.50
+|   |   |   |   |--- Skor M6 (Company) <= 9.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M6 (Company) >  9.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Preferensi Lokasi >  1.50
+|   |   |   |   |--- Ikut Program VINIX7? <= 0.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |   |--- Ikut Program VINIX7? >  0.50
+|   |   |   |   |   |--- class: stay
+|   |   |--- Skor M4 (Interest) >  13.50
+|   |   |   |--- Skor M2 (Skills) <= 11.50
+|   |   |   |   |--- Work Values <= 255.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |   |--- Work Values >  255.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |--- Skor M2 (Skills) >  11.50
+|   |   |   |   |--- Program Studi <= 358.00
+|   |   |   |   |   |--- class: switch
+|   |   |   |   |--- Program Studi >  358.00
+|   |   |   |   |   |--- class: stay
+
+
+=== ATURAN KEPUTUSAN: DECISION TREE STANDARD ===
+|--- Skor M3 (Industry) <= 6.50
+|   |--- Skor M3 (Industry) <= 4.50
+|   |   |--- Program Studi <= 490.50
+|   |   |   |--- Skor M3 (Industry) <= 3.50
+|   |   |   |   |--- Program Studi <= 186.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Program Studi >  186.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |--- Skor M3 (Industry) >  3.50
+|   |   |   |   |--- Work Values <= 332.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Work Values >  332.50
+|   |   |   |   |   |--- class: expand
+|   |   |--- Program Studi >  490.50
+|   |   |   |--- class: stay
+|   |--- Skor M3 (Industry) >  4.50
+|   |   |--- Skor M7 (Branding) <= 6.50
+|   |   |   |--- Program Studi <= 234.50
+|   |   |   |   |--- Ukuran Perusahaan <= 1.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Ukuran Perusahaan >  1.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Program Studi >  234.50
+|   |   |   |   |--- Rencana S2/Sertifikasi <= 2.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Rencana S2/Sertifikasi >  2.50
+|   |   |   |   |   |--- class: expand
+|   |   |--- Skor M7 (Branding) >  6.50
+|   |   |   |--- Bidang Minat <= 279.50
+|   |   |   |   |--- Skor M6 (Company) <= 9.50
+|   |   |   |   |   |--- class: switch
+|   |   |   |   |--- Skor M6 (Company) >  9.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Bidang Minat >  279.50
+|   |   |   |   |--- Skor M2 (Skills) <= 8.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M2 (Skills) >  8.50
+|   |   |   |   |   |--- class: expand
+|--- Skor M3 (Industry) >  6.50
+|   |--- Skor M4 (Interest) <= 13.50
+|   |   |--- Bidang Minat <= 272.00
+|   |   |   |--- Work Style <= 1.50
+|   |   |   |   |--- Program Studi <= 24.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Program Studi >  24.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Work Style >  1.50
+|   |   |   |   |--- Skor M4 (Interest) <= 8.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M4 (Interest) >  8.50
+|   |   |   |   |   |--- class: expand
+|   |   |--- Bidang Minat >  272.00
+|   |   |   |--- Preferensi Lokasi <= 1.50
+|   |   |   |   |--- Skor M6 (Company) <= 9.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M6 (Company) >  9.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Preferensi Lokasi >  1.50
+|   |   |   |   |--- Program Studi <= 352.00
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Program Studi >  352.00
+|   |   |   |   |   |--- class: expand
+|   |--- Skor M4 (Interest) >  13.50
+|   |   |--- Level Bahasa Inggris <= 2.50
+|   |   |   |--- Program Studi <= 480.00
+|   |   |   |   |--- Skor M5 (Compass) <= 8.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |   |--- Skor M5 (Compass) >  8.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Program Studi >  480.00
+|   |   |   |   |--- class: stay
+|   |   |--- Level Bahasa Inggris >  2.50
+|   |   |   |--- Cognitive Style <= 1.50
+|   |   |   |   |--- Kultur Kerja <= 1.50
+|   |   |   |   |   |--- class: stay
+|   |   |   |   |--- Kultur Kerja >  1.50
+|   |   |   |   |   |--- class: expand
+|   |   |   |--- Cognitive Style >  1.50
+|   |   |   |   |--- class: switch
