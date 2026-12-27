@@ -73,11 +73,26 @@ CAREER_DESCRIPTIONS = {
 }
 
 
+def ensure_compatible_artifacts() -> None:
+    """Melatih ulang model secara otomatis jika artefak belum ada atau tidak kompatibel dengan versi scikit-learn server."""
+    import train_model
+
+    train_model.main()
+    load_metadata.clear()
+
+
 @st.cache_resource
 def load_models():
-    model_bal = joblib.load(MODEL_BALANCED_PATH)
-    model_std = joblib.load(MODEL_STANDARD_PATH)
-    return model_bal, model_std
+    try:
+        model_bal = joblib.load(MODEL_BALANCED_PATH)
+        model_std = joblib.load(MODEL_STANDARD_PATH)
+        return model_bal, model_std
+    except Exception:
+        # Fallback jika versi scikit-learn/Python di Streamlit Cloud berbeda dengan saat training lokal
+        ensure_compatible_artifacts()
+        model_bal = joblib.load(MODEL_BALANCED_PATH)
+        model_std = joblib.load(MODEL_STANDARD_PATH)
+        return model_bal, model_std
 
 
 @st.cache_data
@@ -371,14 +386,11 @@ def main() -> None:
     inject_custom_css()
 
     if not METRICS_PATH.exists() or not MODEL_BALANCED_PATH.exists() or not MODEL_STANDARD_PATH.exists():
-        st.error(
-            "Artefak model belum ditemukan di folder `artifacts/`. "
-            "Jalankan `python train_model.py` terlebih dahulu."
-        )
-        st.stop()
+        with st.spinner("Menyiapkan model untuk lingkungan server..."):
+            ensure_compatible_artifacts()
 
-    meta = load_metadata()
     model_bal, model_std = load_models()
+    meta = load_metadata()
     init_session_state(meta)
 
     st.markdown(
